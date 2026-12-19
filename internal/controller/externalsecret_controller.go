@@ -34,7 +34,7 @@ type Controller struct {
 	gvk       schema.GroupVersionKind
 	dynamic   dynamic.Interface
 	informers []cache.SharedIndexInformer
-	queue     workqueue.RateLimitingInterface
+	queue     workqueue.TypedRateLimitingInterface[string]
 	evaluator staleness.Evaluator
 	limiter   *ratelimit.Limiter
 	cooldown  *ratelimit.Cooldown
@@ -64,7 +64,10 @@ func New(
 		gvr:     gvr,
 		gvk:     gvk,
 		dynamic: dynamicClient,
-		queue:   workqueue.NewNamedRateLimitingQueue(workqueue.DefaultControllerRateLimiter(), queueName),
+		queue: workqueue.NewTypedRateLimitingQueueWithConfig(
+			workqueue.DefaultTypedControllerRateLimiter[string](),
+			workqueue.TypedRateLimitingQueueConfig[string]{Name: queueName},
+		),
 		evaluator: staleness.NewEvaluator(staleness.Config{
 			DefaultRefreshInterval:   cfg.DefaultRefreshInterval,
 			StaleMultiplier:          cfg.StaleMultiplier,
@@ -154,17 +157,12 @@ func (c *Controller) runWorker(ctx context.Context) {
 }
 
 func (c *Controller) processNextItem(ctx context.Context) bool {
-	item, shutdown := c.queue.Get()
+	key, shutdown := c.queue.Get()
 	if shutdown {
 		return false
 	}
-	defer c.queue.Done(item)
+	defer c.queue.Done(key)
 
-	key, ok := item.(string)
-	if !ok {
-		c.queue.Forget(item)
-		return true
-	}
 	c.clearDueRecheck(key, time.Now())
 
 	if err := c.reconcile(ctx, key); err != nil {
@@ -173,7 +171,7 @@ func (c *Controller) processNextItem(ctx context.Context) bool {
 		return true
 	}
 
-	c.queue.Forget(item)
+	c.queue.Forget(key)
 	return true
 }
 

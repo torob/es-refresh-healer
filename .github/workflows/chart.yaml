@@ -13,15 +13,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Short SHA
         run: echo "SHORT_SHA=${GITHUB_SHA::7}" >> "$GITHUB_ENV"
 
       - name: Set up Helm
-        uses: azure/setup-helm@v4
+        uses: azure/setup-helm@v5
         with:
-          version: v3.15.4
+          version: v4.3.3
 
       - name: Package chart with short-SHA identifiers
         run: |
@@ -36,7 +36,7 @@ jobs:
             --destination dist
 
       - name: Checkout Helm repository branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: gh-pages
           path: helm-repo
@@ -68,7 +68,7 @@ jobs:
           keep_files: true
 
       - name: Upload short-SHA chart artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: es-refresh-healer-chart-${{ env.SHORT_SHA }}
           path: dist/es-refresh-healer-0.0.0-${{ env.SHORT_SHA }}.tgz

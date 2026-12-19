@@ -165,13 +165,12 @@ func waitForQueueKey(t *testing.T, ctrl *Controller, timeout time.Duration) stri
 
 	keys := make(chan string, 1)
 	go func() {
-		item, shutdown := ctrl.queue.Get()
+		key, shutdown := ctrl.queue.Get()
 		if shutdown {
 			return
 		}
-		defer ctrl.queue.Done(item)
+		defer ctrl.queue.Done(key)
 
-		key, _ := item.(string)
 		keys <- key
 	}()
 

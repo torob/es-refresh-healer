@@ -137,33 +137,34 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - kubernetes: v1.35.1
-            node_image: kindest/node:v1.35.1
-            cluster_name: es-refresh-healer-1351
-          - kubernetes: v1.34.3
-            node_image: kindest/node:v1.34.3
-            cluster_name: es-refresh-healer-1343
-          - kubernetes: v1.33.4
-            node_image: kindest/node:v1.33.4
-            cluster_name: es-refresh-healer-1334
-          - kubernetes: v1.32.8
-            node_image: kindest/node:v1.32.8
-            cluster_name: es-refresh-healer-1328
+          - kubernetes: v1.37.0
+            node_image: kindest/node:v1.37.0
+            cluster_name: es-refresh-healer-1370
+          - kubernetes: v1.36.4
+            node_image: kindest/node:v1.36.4
+            cluster_name: es-refresh-healer-1364
+          - kubernetes: v1.35.8
+            node_image: kindest/node:v1.35.8
+            cluster_name: es-refresh-healer-1358
+          - kubernetes: v1.34.11
+            node_image: kindest/node:v1.34.11
+            cluster_name: es-refresh-healer-13411
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ needs.delivery.outputs.head_sha }}
 
       - name: Set up Helm
-        uses: azure/setup-helm@v4
+        uses: azure/setup-helm@v5
         with:
-          version: v3.15.4
+          version: v4.3.3
 
       - name: Create kind cluster
         uses: helm/kind-action@v1
         with:
+          version: v0.33.0
           cluster_name: ${{ matrix.cluster_name }}
           node_image: ${{ matrix.node_image }}
           wait: 120s
