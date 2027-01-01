@@ -2,13 +2,13 @@ apiVersion: v1
 entries:
   es-refresh-healer:
   - apiVersion: v2
-    appVersion: 897caf9
-    created: "2026-12-31T22:07:19.982709336Z"
+    appVersion: dbd8a1b
+    created: "2027-01-01T22:06:50.940455764Z"
     description: Detects stale ExternalSecret resources and nudges ESO reconciliation.
-    digest: 1f30e7840893bb4ff3f4db3355e88ac99b92d1df6d42337e6b03ac9610b657b7
+    digest: ee2cf58dd206b0ac80ad6a68dec0b7f82954518be0383894cddd5f202942a57f
     name: es-refresh-healer
     type: application
     urls:
-    - https://torob.github.io/es-refresh-healer/es-refresh-healer-0.0.0-897caf9.tgz
-    version: 0.0.0-897caf9
-generated: "2026-12-31T22:07:19.98225621Z"
+    - https://torob.github.io/es-refresh-healer/es-refresh-healer-0.0.0-dbd8a1b.tgz
+    version: 0.0.0-dbd8a1b
+generated: "2027-01-01T22:06:50.939955427Z"
